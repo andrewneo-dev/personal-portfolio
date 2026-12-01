@@ -271,22 +271,22 @@ export const projects: Project[] = [
   {
     slug: "global-macro-radar",
     title: "Global Macro Radar",
-    tagline: "AI macroeconomic intelligence platform",
+    tagline: "Macroeconomic intelligence dashboard",
     year: "2026",
     description:
-      "A live platform that ingests news from 15+ sources, scores macro themes by velocity, volume and sentiment, and maps cross-asset correlations so nothing important is missed.",
+      "A dashboard that pulls financial news and economic data on a schedule, groups it into macro themes, scores which themes are heating up, and answers questions through an AI analyst.",
     problem:
-      "Asset managers track market signals across dozens of platforms by hand. Signals are fragmented, monitoring is manual, and important shifts are often noticed too late.",
+      "Macro signals are scattered across news sites, data releases and central bank statements. Following them by hand means the important shift is often noticed late.",
     architecture:
-      "A FastAPI backend with a 16-job background scheduler keeps every data layer fresh. Articles and their history live in PostgreSQL; a scoring engine recalculates theme heat every 20 minutes and raises alerts on threshold breaches. A FAISS vector store powers a retrieval-based analyst assistant that answers questions with sources from the article database, and a React frontend shows themes, correlations, yield curves and positioning.",
+      "A FastAPI backend runs an ingestion job every 30 minutes, fetching news from NewsAPI and economic series from FRED. Articles are mapped to eight macro themes with keyword-based tagging for region, asset class and sentiment, then stored through SQLAlchemy. Each theme gets a 0 to 100 score from its mention count and velocity. The analyst chat retrieves matching themes and articles from the database and sends them to OpenAI, with a database-only fallback when no key is set. The frontend is a React and Vite dashboard served by the same container.",
     results: [
-      "Deployed and running on Railway with 15+ live data sources.",
-      "Theme scores refreshed every 20 minutes, with alerts within 15 minutes of a threshold breach.",
-      "Correlation network built from live price data, plus a chain-reaction simulator for macro events.",
+      "Eight macro themes tracked with scores, velocity, sentiment and hot or cooling status.",
+      "Alerts, a daily brief and a chain-reaction simulator for macro events.",
+      "Ships as one Docker image, and the dashboard has a demo mode with sample data.",
     ],
-    tech: ["FastAPI", "PostgreSQL", "FAISS", "React", "Claude API", "Railway"],
-    demoUrl: "https://global-macro-radar-production.up.railway.app/",
+    tech: ["FastAPI", "SQLAlchemy", "React", "Vite", "OpenAI API", "Docker"],
     sourceUrl: "https://github.com/andrewneo-dev/Global-Macro-Radar",
+    image: "/projects/global-macro-radar.png",
     featured: true,
   },
   {
