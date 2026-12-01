@@ -3,10 +3,8 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 import { contact } from "@/data/portfolio";
-import SectionHeading from "@/components/SectionHeading";
-import Reveal from "@/components/Reveal";
 import FAQ from "@/components/FAQ";
 
 interface ContactFormValues {
@@ -20,7 +18,7 @@ interface ContactFormValues {
 type SubmitStatus = "idle" | "sending" | "success" | "error";
 
 const inputClasses =
-  "w-full border-0 border-b border-border bg-transparent px-0 py-2.5 text-sm text-foreground placeholder:text-faint transition-colors focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground placeholder:text-faint transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 
 export default function Contact() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
@@ -50,26 +48,26 @@ export default function Contact() {
   });
 
   return (
-    <section id="contact" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
-      <SectionHeading index="04" title={contact.heading} />
+    <section id="contact" className="border-t border-border py-20 sm:py-28">
+      <div className="page-column">
+      <div className="grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Get in touch
+          </h2>
+          <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-muted">
+            {contact.blurb}
+          </p>
+          <a
+            href={`mailto:${contact.email}`}
+            className="text-link mt-6 inline-block text-lg font-medium"
+          >
+            {contact.email}
+          </a>
+        </div>
 
-      <div className="grid gap-12 lg:grid-cols-5">
-        <Reveal className="lg:col-span-2">
-          <div>
-            <p className="text-sm leading-relaxed text-muted sm:text-base">
-              {contact.blurb}
-            </p>
-            <a
-              href={`mailto:${contact.email}`}
-              className="mt-6 inline-block lowercase text-sm text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-foreground"
-            >
-              {contact.email}
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal className="lg:col-span-3" delay={0.1}>
-          <form onSubmit={onSubmit} noValidate className="space-y-7">
+        <div className="md:col-span-6 md:col-start-7">
+          <form onSubmit={onSubmit} noValidate className="space-y-6">
             {/* Honeypot field — hidden from humans, catches naive bots */}
             <div
               className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
@@ -86,18 +84,18 @@ export default function Contact() {
               </label>
             </div>
 
-            <div className="grid gap-7 sm:grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1 block lowercase text-xs text-faint"
+                  className="mb-2 block text-sm font-medium"
                 >
-                  name *
+                  Name
                 </label>
                 <input
                   id="contact-name"
                   type="text"
-                  placeholder="ada lovelace"
+                  placeholder="Your name"
                   aria-invalid={Boolean(errors.name)}
                   className={inputClasses}
                   {...register("name", {
@@ -113,7 +111,7 @@ export default function Contact() {
                   })}
                 />
                 {errors.name && (
-                  <p role="alert" className="mt-1.5 text-xs text-red-400">
+                  <p role="alert" className="mt-1.5 text-sm text-red-700">
                     {errors.name.message}
                   </p>
                 )}
@@ -122,14 +120,14 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1 block lowercase text-xs text-faint"
+                  className="mb-2 block text-sm font-medium"
                 >
-                  email *
+                  Email
                 </label>
                 <input
                   id="contact-email"
                   type="email"
-                  placeholder="ada@example.com"
+                  placeholder="you@example.com"
                   aria-invalid={Boolean(errors.email)}
                   className={inputClasses}
                   {...register("email", {
@@ -141,7 +139,7 @@ export default function Contact() {
                   })}
                 />
                 {errors.email && (
-                  <p role="alert" className="mt-1.5 text-xs text-red-400">
+                  <p role="alert" className="mt-1.5 text-sm text-red-700">
                     {errors.email.message}
                   </p>
                 )}
@@ -151,14 +149,14 @@ export default function Contact() {
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-1 block lowercase text-xs text-faint"
+                className="mb-2 block text-sm font-medium"
               >
-                message *
+                Message
               </label>
               <textarea
                 id="contact-message"
                 rows={5}
-                placeholder="tell me about your project, role or idea…"
+                placeholder="Tell me about the role or project"
                 aria-invalid={Boolean(errors.message)}
                 className={`${inputClasses} resize-y`}
                 {...register("message", {
@@ -174,7 +172,7 @@ export default function Contact() {
                 })}
               />
               {errors.message && (
-                <p role="alert" className="mt-1.5 text-xs text-red-400">
+                <p role="alert" className="mt-1.5 text-sm text-red-700">
                   {errors.message.message}
                 </p>
               )}
@@ -185,17 +183,16 @@ export default function Contact() {
                 type="submit"
                 disabled={status === "sending"}
                 whileTap={{ scale: 0.97 }}
-                className="group inline-flex items-center gap-2 border border-accent px-6 py-2.5 lowercase text-sm text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {status === "sending" ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    sending…
+                    Sending…
                   </>
                 ) : (
                   <>
-                    send message
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    Send message
                   </>
                 )}
               </motion.button>
@@ -204,11 +201,11 @@ export default function Contact() {
                 <motion.p
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="inline-flex items-center gap-1.5 text-sm text-emerald-400"
+                  className="inline-flex items-center gap-1.5 text-sm text-emerald-700"
                   role="status"
                 >
                   <CheckCircle2 className="h-4 w-4" />
-                  message sent — thanks! i&apos;ll be in touch soon.
+                  Message sent. I&apos;ll reply within a couple of days.
                 </motion.p>
               )}
 
@@ -216,19 +213,20 @@ export default function Contact() {
                 <motion.p
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="inline-flex items-center gap-1.5 text-sm text-red-400"
+                  className="inline-flex items-center gap-1.5 text-sm text-red-700"
                   role="alert"
                 >
                   <TriangleAlert className="h-4 w-4" />
-                  something went wrong — please email me directly instead.
+                  The message did not send. Email me directly instead.
                 </motion.p>
               )}
             </div>
           </form>
-        </Reveal>
+        </div>
       </div>
 
       <FAQ />
+      </div>
     </section>
   );
 }

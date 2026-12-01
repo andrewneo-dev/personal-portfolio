@@ -1,79 +1,113 @@
-import {
-  Boxes,
-  Car,
-  BarChart3,
-  Workflow,
-  Terminal,
-  Folder,
-  type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
 import type { Project } from "@/data/portfolio";
 
-/** Per-project glyph used in the generated cover art. */
-const coverIcons: Record<string, LucideIcon> = {
-  "nft-marketplace": Boxes,
-  "car-services-b2b": Car,
-  "mas-rpa": Workflow,
-  "service-desk-analytics": BarChart3,
-  "portfolio-website": Terminal,
-};
-
-interface ProjectCoverProps {
-  project: Project;
-  /** Card index, shown as a corner label */
-  index: number;
-}
-
 /**
- * Cover banner for a project card.
- *
- * If `project.image` is set, it renders that screenshot. Otherwise it draws
- * an on-brand generated cover — a warm gradient wash with the project's glyph
- * watermark — so the gallery looks designed before real screenshots exist.
+ * Cover art for a project card. Uses the project's screenshot when one is set
+ * in data/portfolio.ts; otherwise draws a simple diagram that hints at what
+ * the project does.
  */
-export default function ProjectCover({ project, index }: ProjectCoverProps) {
-  const Icon = coverIcons[project.slug] ?? Folder;
-  const label = String(index + 1).padStart(2, "0");
-
-  return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-surface">
-      {project.image ? (
-        // eslint-disable-next-line @next/next/no-img-element -- local /public asset, sizes are fixed by the card
-        <img
+export default function ProjectCover({ project }: { project: Project }) {
+  if (project.image) {
+    return (
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-wash">
+        <Image
           src={project.image}
           alt={`Screenshot of ${project.title}`}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover object-top"
         />
-      ) : (
-        <div
-          className="relative flex h-full w-full items-center justify-center"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 78% 18%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 60%), linear-gradient(150deg, var(--color-surface-raised), var(--color-background))",
-          }}
-          aria-hidden="true"
-        >
-          {/* faint dotted grid */}
-          <div
-            className="absolute inset-0 opacity-[0.5]"
-            style={{
-              backgroundImage:
-                "radial-gradient(color-mix(in oklab, var(--color-border) 70%, transparent) 1px, transparent 1px)",
-              backgroundSize: "16px 16px",
-            }}
-          />
-          <Icon
-            className="relative h-12 w-12 text-accent transition-transform duration-500 group-hover:scale-110"
-            strokeWidth={1.25}
-          />
-        </div>
-      )}
+      </div>
+    );
+  }
 
-      {/* corner index label */}
-      <span className="absolute left-3 top-3 rounded bg-background/70 px-1.5 py-0.5 text-[10px] text-faint backdrop-blur-sm">
-        {label}
-      </span>
+  return (
+    <div
+      aria-hidden="true"
+      className="aspect-[16/10] overflow-hidden rounded-xl bg-accent-wash"
+    >
+      <svg viewBox="0 0 320 200" className="h-full w-full" fill="none">
+        {motifs[project.slug] ?? motifs.default}
+      </svg>
     </div>
   );
 }
+
+const ink = "#1f3fd9";
+const soft = "#b9c4f4";
+
+const motifs: Record<string, React.ReactNode> = {
+  /* Rising signal lines over a baseline grid */
+  "global-macro-radar": (
+    <>
+      {[50, 90, 130, 170].map((y) => (
+        <line key={y} x1="32" x2="288" y1={y} y2={y} stroke={soft} strokeWidth="1" />
+      ))}
+      <polyline
+        points="32,150 72,138 112,146 152,108 192,118 232,72 288,52"
+        stroke={ink}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polyline
+        points="32,166 72,160 112,128 152,140 192,98 232,112 288,96"
+        stroke={soft}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="232" cy="72" r="7" fill="#ffffff" stroke={ink} strokeWidth="3" />
+    </>
+  ),
+  /* Price bars for the same item across stores, cheapest highlighted */
+  "smart-grocery-ai": (
+    <>
+      {[
+        { x: 56, h: 96 },
+        { x: 112, h: 72 },
+        { x: 168, h: 118 },
+        { x: 224, h: 84 },
+      ].map((bar) => (
+        <rect
+          key={bar.x}
+          x={bar.x}
+          y={160 - bar.h}
+          width="40"
+          height={bar.h}
+          rx="6"
+          fill={bar.h === 72 ? ink : soft}
+        />
+      ))}
+      <line x1="40" x2="280" y1="160" y2="160" stroke={ink} strokeWidth="2" />
+    </>
+  ),
+  /* A grid of tokens with one selected */
+  "nft-marketplace": (
+    <>
+      {[0, 1, 2, 3].map((col) =>
+        [0, 1].map((row) => (
+          <rect
+            key={`${col}-${row}`}
+            x={44 + col * 60}
+            y={40 + row * 64}
+            width="48"
+            height="48"
+            rx="10"
+            fill={col === 2 && row === 0 ? ink : "#ffffff"}
+            stroke={col === 2 && row === 0 ? ink : soft}
+            strokeWidth="2"
+          />
+        )),
+      )}
+    </>
+  ),
+  default: (
+    <>
+      <rect x="60" y="48" width="200" height="104" rx="12" fill="#ffffff" stroke={soft} strokeWidth="2" />
+      <line x1="84" x2="196" y1="84" y2="84" stroke={ink} strokeWidth="4" strokeLinecap="round" />
+      <line x1="84" x2="236" y1="108" y2="108" stroke={soft} strokeWidth="4" strokeLinecap="round" />
+      <line x1="84" x2="164" y1="128" y2="128" stroke={soft} strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+};

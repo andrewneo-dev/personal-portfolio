@@ -5,7 +5,7 @@ export const alt = siteMeta.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Social share card rendered at build time — matches the site's dark theme. */
+/** Social share card rendered at build time, matching the site's light theme. */
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -15,80 +15,52 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          backgroundColor: "#171410",
-          backgroundImage:
-            "radial-gradient(circle at 80% 10%, rgba(196,149,106,0.16), transparent 55%)",
-          fontFamily: "monospace",
+          justifyContent: "space-between",
+          padding: "72px 80px",
+          backgroundColor: "#ffffff",
+          fontFamily: "sans-serif",
         }}
       >
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            color: "#c4956a",
-            fontSize: 28,
+            justifyContent: "space-between",
+            color: "#15171c",
+            fontSize: 30,
+            fontWeight: 600,
           }}
         >
-          ~$ whoami
+          <div style={{ display: "flex" }}>{hero.name}</div>
+          <div style={{ display: "flex", color: "#5b616e", fontWeight: 400 }}>
+            {new URL(siteMeta.url).host}
+          </div>
         </div>
         <div
           style={{
-            marginTop: 24,
-            color: "#e3ddd1",
-            fontSize: 84,
+            display: "flex",
+            color: "#15171c",
+            fontSize: 76,
             fontWeight: 700,
-            letterSpacing: "-2px",
-            display: "flex",
-            alignItems: "center",
+            letterSpacing: "-3px",
+            lineHeight: 1.05,
+            maxWidth: 980,
           }}
         >
-          {hero.name.toLowerCase()}
-          {/* CSS-drawn terminal caret — emoji/symbol glyphs are unreliable in satori */}
+          {hero.headline}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
-              width: 30,
-              height: 64,
-              marginLeft: 20,
-              backgroundColor: "#c4956a",
+              width: 18,
+              height: 18,
+              borderRadius: 9,
+              backgroundColor: "#1f3fd9",
               display: "flex",
             }}
           />
-        </div>
-        <div
-          style={{
-            marginTop: 24,
-            color: "#948c7e",
-            fontSize: 32,
-            maxWidth: 900,
-            lineHeight: 1.4,
-            display: "flex",
-          }}
-        >
-          Computer Science @ NTU Singapore — full-stack web, enterprise
-          automation & fintech.
-        </div>
-        <div
-          style={{
-            marginTop: 48,
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            color: "#7d756a",
-            fontSize: 24,
-          }}
-        >
-          <div
-            style={{
-              width: 56,
-              height: 2,
-              backgroundColor: "#c4956a",
-              display: "flex",
-            }}
-          />
-          {new URL(siteMeta.url).host}
+          <div style={{ display: "flex", color: "#5b616e", fontSize: 28 }}>
+            Computer Science at NTU Singapore
+          </div>
         </div>
       </div>
     ),

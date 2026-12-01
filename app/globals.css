@@ -1,27 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette — warm dark charcoal with a caramel accent (anselmlong.com) */
-  --color-background: oklch(0.12 0.01 85);
-  --color-surface: oklch(0.16 0.01 85);
-  --color-surface-raised: oklch(0.2 0.01 85);
-  --color-border: oklch(0.25 0.01 85);
-  --color-foreground: oklch(0.88 0.01 85);
-  --color-muted: oklch(0.65 0.012 85);
-  --color-faint: oklch(0.58 0.012 85);
-  --color-accent: oklch(0.72 0.12 65);
-  --color-accent-soft: oklch(0.6 0.1 65);
+  /* Palette: white paper, ink text, one cobalt accent */
+  --color-background: #ffffff;
+  --color-wash: #f4f5f7;
+  --color-border: #e3e5ea;
+  --color-foreground: #15171c;
+  --color-muted: #5b616e;
+  --color-faint: #6f7584;
+  --color-accent: #1f3fd9;
+  --color-accent-wash: #eaeefd;
 
-  /* Monospace everywhere — editorial terminal aesthetic */
-  --font-sans: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code",
-    monospace;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code",
-    monospace;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui,
+    sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  /* Anchored sections clear the fixed navbar */
   scroll-padding-top: 5rem;
 }
 
@@ -36,63 +31,42 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background-color: var(--color-accent);
-  color: var(--color-background);
+  color: #ffffff;
 }
 
-/* Thin, dark scrollbar to match the theme */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-/* Blinking caret for the terminal typing animation */
-@keyframes caret-blink {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+/* Shared page column */
+.page-column {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 70rem;
+  padding-inline: 1.5rem;
 }
 
-.terminal-caret {
-  animation: caret-blink 1.1s steps(1) infinite;
-}
-
-/* Hide scrollbars on the horizontal project scroller */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Infinite scrolling motif ribbon */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
+@media (min-width: 640px) {
+  .page-column {
+    padding-inline: 2.5rem;
   }
 }
 
-.marquee-track {
-  animation: marquee 40s linear infinite;
+/* Text links inside prose */
+.text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s, color 0.15s;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .terminal-caret {
-    animation: none;
-    opacity: 1;
-  }
-  .marquee-track {
-    animation: none;
-  }
+.text-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
 }

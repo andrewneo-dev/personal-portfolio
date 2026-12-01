@@ -41,6 +41,8 @@ export interface Project {
   slug: string;
   title: string;
   tagline: string;
+  /** Year the project was built */
+  year: string;
   /** Short copy shown on the card */
   description: string;
   /** Long-form detail shown in the modal */
@@ -74,6 +76,10 @@ export interface SkillCategory {
 export interface HeroContent {
   /** Rendered after a dynamic time-of-day prefix: "good evening, i'm" */
   greeting: string;
+  /** Large statement at the top of the page */
+  headline: string;
+  /** Short facts shown beside the summary */
+  facts: { label: string; value: string }[];
   name: string;
   /** Phrases cycled by the terminal-style typing animation */
   typedPhrases: string[];
@@ -117,8 +123,8 @@ export const siteMeta: SiteMeta = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#projects" },
+  { label: "Experience", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
@@ -127,7 +133,7 @@ export const socialLinks: SocialLink[] = [
   {
     platform: "github",
     label: "GitHub",
-    href: "https://github.com/mrbean1023",
+    href: "https://github.com/andrewneo-dev",
   },
   {
     platform: "linkedin",
@@ -139,6 +145,13 @@ export const socialLinks: SocialLink[] = [
 
 export const hero: HeroContent = {
   greeting: "i'm",
+  headline:
+    "I build software for finance, from central-bank automation to AI market tools.",
+  facts: [
+    { label: "Studying", value: "Computer Science at NTU, class of 2029" },
+    { label: "Based in", value: "Singapore" },
+    { label: "Open to", value: "Internships and part-time roles" },
+  ],
   name: "Andrew Neo",
   typedPhrases: [
     "I build full-stack web applications.",
@@ -147,7 +160,7 @@ export const hero: HeroContent = {
     "I turn messy data into dashboards.",
   ],
   summary:
-    "Computer Science undergraduate at Nanyang Technological University with a fintech diploma and real-world experience at the Monetary Authority of Singapore — where I built enterprise RPA pipelines and analytics dashboards. I like shipping things end to end, from smart contracts to this very website.",
+    "Computer Science undergraduate at Nanyang Technological University with a fintech diploma and a year at the Monetary Authority of Singapore, where I built enterprise RPA pipelines and analytics dashboards. I like shipping things end to end.",
   primaryCta: { label: "View Projects", href: "#projects" },
   secondaryCta: { label: "Contact Me", href: "#contact" },
   resumeCta: { label: "Résumé", href: "/resume.pdf" },
@@ -165,7 +178,7 @@ export const marqueeMotifs: string[] = [
 export const about: AboutContent = {
   heading: "About & Experience",
   paragraphs: [
-    "I'm a first-year Computer Science student at NTU Singapore, but my path here ran through fintech: a Diploma in Business & Financial Technology at Nanyang Polytechnic (Director's List, all five semesters), a year at the Monetary Authority of Singapore building robotic process automation, and a final-year project shipping a working Ethereum NFT marketplace.",
+    "I'm a second-year Computer Science student at NTU Singapore, but my path here ran through fintech: a Diploma in Business & Financial Technology at Nanyang Polytechnic (Director's List, all five semesters), a year at the Monetary Authority of Singapore building robotic process automation, and a final-year project shipping a working Ethereum NFT marketplace.",
     "Outside of code I've led student clubs and hackathon teams, and I unwind with guitar and piano, basketball, running, and a good book. Below is the timeline of where I've worked, studied and led.",
   ],
 };
@@ -178,7 +191,7 @@ export const timeline: TimelineEntry[] = [
     period: "Aug 2025 — May 2029",
     location: "Singapore",
     summary:
-      "Undergraduate Computer Science degree, currently in my first year.",
+      "Undergraduate Computer Science degree, currently in my second year.",
     highlights: [
       "Completed core modules: Introduction to Computational Thinking & Programming, Linear Algebra for Computing, Digital Logic, and Discrete Mathematics.",
     ],
@@ -256,9 +269,51 @@ export const timeline: TimelineEntry[] = [
 
 export const projects: Project[] = [
   {
+    slug: "global-macro-radar",
+    title: "Global Macro Radar",
+    tagline: "AI macroeconomic intelligence platform",
+    year: "2026",
+    description:
+      "A live platform that ingests news from 15+ sources, scores macro themes by velocity, volume and sentiment, and maps cross-asset correlations so nothing important is missed.",
+    problem:
+      "Asset managers track market signals across dozens of platforms by hand. Signals are fragmented, monitoring is manual, and important shifts are often noticed too late.",
+    architecture:
+      "A FastAPI backend with a 16-job background scheduler keeps every data layer fresh. Articles and their history live in PostgreSQL; a scoring engine recalculates theme heat every 20 minutes and raises alerts on threshold breaches. A FAISS vector store powers a retrieval-based analyst assistant that answers questions with sources from the article database, and a React frontend shows themes, correlations, yield curves and positioning.",
+    results: [
+      "Deployed and running on Railway with 15+ live data sources.",
+      "Theme scores refreshed every 20 minutes, with alerts within 15 minutes of a threshold breach.",
+      "Correlation network built from live price data, plus a chain-reaction simulator for macro events.",
+    ],
+    tech: ["FastAPI", "PostgreSQL", "FAISS", "React", "Claude API", "Railway"],
+    demoUrl: "https://global-macro-radar-production.up.railway.app/",
+    sourceUrl: "https://github.com/andrewneo-dev/Global-Macro-Radar",
+    featured: true,
+  },
+  {
+    slug: "smart-grocery-ai",
+    title: "Smart Grocery AI",
+    tagline: "Grocery price comparison for Singapore",
+    year: "2026",
+    description:
+      "Scan a recipe or receipt, compare prices across Singapore supermarkets, and get an optimised basket. Built as a full product with billing, auth and monitoring.",
+    problem:
+      "Grocery prices differ between supermarkets, and comparing a whole basket by hand takes longer than the saving is worth.",
+    architecture:
+      "A Next.js web app talks to a NestJS API. PostgreSQL with pgvector stores products and users, Elasticsearch powers product search, and Redis with BullMQ runs background jobs and scheduled price refreshes. OCR and AI extraction turn recipes and receipts into shopping lists; Stripe handles the free and premium tiers.",
+    results: [
+      "Recipe and receipt scanning with AI extraction.",
+      "Basket optimisation across stores, with an AI shopping assistant.",
+      "Runs locally with one Docker Compose command, with Prometheus metrics and a Grafana dashboard included.",
+    ],
+    tech: ["Next.js", "NestJS", "PostgreSQL", "Elasticsearch", "Redis", "Docker"],
+    sourceUrl: "https://github.com/andrewneo-dev/Smart-Grocery-AI",
+    featured: true,
+  },
+  {
     slug: "nft-marketplace",
     title: "NFT Marketplace",
     tagline: "Full-stack Ethereum marketplace — NYP final-year project",
+    year: "2023",
     description:
       "A working Ethereum NFT marketplace where 100+ NFTs were minted, listed, sold and auctioned via smart contracts, with MetaMask wallet authentication and real-time bidding.",
     problem:
@@ -277,6 +332,7 @@ export const projects: Project[] = [
     slug: "car-services-b2b",
     title: "B2B Car Services Platform",
     tagline: "ASP.NET web application — NYP academic project",
+    year: "2022",
     description:
       "A C# ASP.NET B2B web application for a one-stop car services company: quotations, order tracking, invoicing and searchable transaction history over a 20+ table SQL Server database.",
     problem:
@@ -289,12 +345,13 @@ export const projects: Project[] = [
       "Exercised by 30+ simulated users across complete workflows.",
     ],
     tech: ["C#", "ASP.NET", "SQL Server", "HTML/CSS", "JavaScript"],
-    featured: true,
+    featured: false,
   },
   {
     slug: "mas-rpa",
     title: "Enterprise RPA Suite @ MAS",
     tagline: "Blue Prism automation in a regulated environment",
+    year: "2023",
     description:
       "Two enterprise RPA solutions deployed at the Monetary Authority of Singapore, automating document, spreadsheet and communication workflows and saving 50+ hours annually.",
     problem:
@@ -307,12 +364,13 @@ export const projects: Project[] = [
       "Weekly datasets processed automatically with full auditability.",
     ],
     tech: ["Blue Prism", "RPA", "Excel", "Outlook Automation"],
-    featured: true,
+    featured: false,
   },
   {
     slug: "service-desk-analytics",
     title: "Service Desk Analytics Dashboard",
     tagline: "Tableau KPI dashboard for management",
+    year: "2023",
     description:
       "An interactive Tableau dashboard analysing a full year of Service Desk performance, presented to management for monitoring workload trends and operational KPIs.",
     problem:
@@ -331,6 +389,7 @@ export const projects: Project[] = [
     slug: "portfolio-website",
     title: "This Portfolio Website",
     tagline: "Next.js 15 + TypeScript + Tailwind + Framer Motion",
+    year: "2026",
     description:
       "The site you're looking at — a fully typed, single-page portfolio with a terminal-style hero, filterable timeline, case-study modals and a serverless contact form, deployed on Vercel.",
     problem:
@@ -343,7 +402,8 @@ export const projects: Project[] = [
       "Respects prefers-reduced-motion across all animations.",
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vercel"],
-    demoUrl: "https://personal-portfolio-tau-three-30.vercel.app",
+    demoUrl: "https://andrewneo.dev",
+    sourceUrl: "https://github.com/andrewneo-dev/personal-portfolio",
     featured: false,
   },
 ];
@@ -369,6 +429,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "React / Next.js", level: 65 },
       { name: "Tailwind CSS", level: 65 },
       { name: "Node.js", level: 55 },
+      { name: "FastAPI", level: 60 },
     ],
   },
   {
@@ -378,6 +439,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Blue Prism (RPA)", level: 85 },
       { name: "Tableau", level: 80 },
       { name: "SQL Server", level: 75 },
+      { name: "PostgreSQL", level: 65 },
       { name: "Excel / Data Cleansing", level: 85 },
     ],
   },
@@ -404,7 +466,7 @@ export const faqs: FaqItem[] = [
   {
     question: "are you open to internships right now?",
     answer:
-      "Yes — I'm a first-year Computer Science student at NTU (graduating May 2029) looking for software engineering, data or fintech internships and part-time roles that fit around my studies. The form above or a direct email is the fastest way to reach me.",
+      "Yes — I'm a second-year Computer Science student at NTU (graduating May 2029) looking for software engineering, data or fintech internships and part-time roles that fit around my studies. The form above or a direct email is the fastest way to reach me.",
   },
   {
     question: "what did you actually do at MAS?",

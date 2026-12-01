@@ -1,38 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "404 — Page Not Found",
+  title: "Page not found",
 };
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center px-6 text-center">
-      <p className="lowercase text-sm text-accent">
-        <span className="select-none" aria-hidden="true">
-          ~${" "}
-        </span>
-        cd /404
-      </p>
-
-      <h1 className="mt-6 text-6xl tracking-tight text-foreground sm:text-8xl">
-        404
-        <span className="text-accent"> ✦</span>
+    <main className="page-column flex min-h-svh flex-col justify-center py-20">
+      <p className="text-base text-faint">Error 404</p>
+      <h1 className="mt-4 max-w-[14ch] text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">
+        This page does not exist.
       </h1>
-
-      <p className="mt-6 max-w-md lowercase text-sm leading-relaxed text-muted sm:text-base">
-        error: the page you&apos;re looking for doesn&apos;t exist — it may have
-        been moved, renamed, or never deployed.
+      <p className="mt-6 max-w-[48ch] text-lg text-muted">
+        The link may be old or mistyped. Everything on this site lives on the
+        home page.
       </p>
-
-      <Link
-        href="/"
-        className="group mt-10 inline-flex items-center gap-2 lowercase text-sm text-foreground transition-colors hover:text-accent"
-      >
-        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-        back home
-      </Link>
+      <div className="mt-10">
+        <Link
+          href="/"
+          className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-foreground"
+        >
+          Go to the home page
+        </Link>
+      </div>
     </main>
   );
 }

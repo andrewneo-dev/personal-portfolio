@@ -1,131 +1,107 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { useCallback, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/portfolio";
-import SectionHeading from "@/components/SectionHeading";
-import Reveal from "@/components/Reveal";
-import ProjectModal from "@/components/ProjectModal";
 import ProjectCover from "@/components/ProjectCover";
+import ProjectModal from "@/components/ProjectModal";
 
 export default function Projects() {
-  const [selected, setSelected] = useState<Project | null>(null);
-  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<Project | null>(null);
+  const close = useCallback(() => setActive(null), []);
 
-  const scrollByCard = useCallback((direction: 1 | -1) => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const card = scroller.querySelector("article");
-    const step = card ? card.clientWidth + 20 : 340;
-    scroller.scrollBy({ left: direction * step, behavior: "smooth" });
-  }, []);
+  const featured = projects.filter((project) => project.featured);
+  const others = projects.filter((project) => !project.featured);
 
   return (
-    <section id="projects" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-20">
-      <SectionHeading index="02" title="deployed work" />
-
-      <Reveal>
-        <div className="mb-10 flex items-end justify-between gap-6">
-          <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-            Things I&apos;ve built and shipped — scroll through, or open a card
-            for the full story: problem, architecture and results.
+    <section id="projects" className="border-t border-border py-20 sm:py-28">
+      <div className="page-column">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Selected work
+          </h2>
+          <p className="max-w-[40ch] text-base text-muted">
+            Select a project to read the problem, how it is built and what it
+            achieved.
           </p>
-          <div className="hidden shrink-0 items-center gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={() => scrollByCard(-1)}
-              aria-label="Scroll projects left"
-              className="border border-border p-2.5 text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByCard(1)}
-              aria-label="Scroll projects right"
-              className="border border-border p-2.5 text-muted transition-colors hover:border-accent hover:text-accent"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
-      </Reveal>
 
-      <Reveal>
-        <div
-          ref={scrollerRef}
-          className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2"
-        >
-          {projects.map((project, i) => (
-            <article
-              key={project.slug}
-              className="group flex w-[19rem] shrink-0 snap-start flex-col overflow-hidden border border-border bg-surface/30 transition-colors duration-300 hover:border-accent/50 sm:w-80"
-            >
-              <ProjectCover project={project} index={i} />
-
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="lowercase text-base text-foreground transition-colors group-hover:text-accent sm:text-lg">
-                  {project.title}
-                </h3>
-                <p className="mt-1 lowercase text-xs text-faint">
-                  {project.tagline}
-                </p>
-
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
-                  {project.description}
-                </p>
-
-                <p className="mt-5 lowercase text-xs leading-relaxed text-faint">
-                  {project.tech.join(" · ")}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                <button
-                  type="button"
-                  onClick={() => setSelected(project)}
-                  className="group/btn inline-flex items-center gap-1.5 lowercase text-xs text-foreground transition-colors hover:text-accent"
-                >
-                  case study
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
-                </button>
-                <span className="flex items-center gap-1">
-                  {project.sourceUrl && (
-                    <a
-                      href={project.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} source code on GitHub`}
-                      className="p-1.5 text-muted transition-colors hover:text-accent"
-                    >
-                      <Github className="h-4 w-4" />
-                    </a>
-                  )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} live demo`}
-                      className="p-1.5 text-muted transition-colors hover:text-accent"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  )}
-                </span>
+        <ul className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+          {featured.map((project, index) => (
+            <li key={project.slug} className={index === 0 ? "md:col-span-2" : ""}>
+              <button
+                type="button"
+                onClick={() => setActive(project)}
+                className={`group block w-full text-left ${
+                  index === 0 ? "md:grid md:grid-cols-5 md:items-center md:gap-10" : ""
+                }`}
+              >
+                <div className={index === 0 ? "md:col-span-3" : ""}>
+                  <div className="transition-transform duration-300 group-hover:-translate-y-1">
+                    <ProjectCover project={project} />
+                  </div>
                 </div>
-              </div>
-            </article>
+                <div className={index === 0 ? "mt-6 md:col-span-2 md:mt-0" : "mt-6"}>
+                  <p className="text-sm text-faint">
+                    {project.year}, {project.tagline}
+                  </p>
+                  <h3
+                    className={`mt-2 font-semibold tracking-tight group-hover:text-accent ${
+                      index === 0 ? "text-3xl" : "text-2xl"
+                    }`}
+                  >
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {project.tech.slice(0, 5).map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-full border border-border px-3 py-1 text-sm text-muted"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </button>
+            </li>
           ))}
-        </div>
-      </Reveal>
+        </ul>
 
-      <Reveal>
-        <p className="mt-4 text-xs text-faint sm:hidden" aria-hidden="true">
-          ← swipe →
-        </p>
-      </Reveal>
+        <h3 className="mt-20 text-xl font-semibold tracking-tight">
+          More projects
+        </h3>
+        <ul className="mt-4 border-t border-border">
+          {others.map((project) => (
+            <li key={project.slug} className="border-b border-border">
+              <button
+                type="button"
+                onClick={() => setActive(project)}
+                className="group grid w-full grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 text-left sm:grid-cols-[4rem_1fr_1.4fr_auto]"
+              >
+                <span className="hidden text-sm tabular-nums text-faint sm:block">
+                  {project.year}
+                </span>
+                <span className="text-lg font-medium group-hover:text-accent">
+                  {project.title}
+                </span>
+                <span className="col-span-2 text-base text-muted sm:col-span-1">
+                  {project.tagline}
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="col-start-2 row-start-1 h-5 w-5 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:col-start-4"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <ProjectModal project={active} onClose={close} />
     </section>
   );
 }
